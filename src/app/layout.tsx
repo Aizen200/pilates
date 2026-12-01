@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf9f3",
+  themeColor: "#f4eee1",
 };
 
 // Runs before paint: enables JS-only reveal styles and skips the loader

@@ -1,4 +1,4 @@
-# Pilates studio – free trial landing page
+# Pilates studio: free trial landing page
 
 Next.js (App Router) + Tailwind CSS v4. Single landing page, design based on the Tallspring Framer template
 (cream/brown palette, Clash Display + General Sans).
@@ -29,5 +29,5 @@ name / Indian mobile number / age group. Set `LEAD_WEBHOOK_URL` in `.env.local` 
 
 ## Structure
 
-`src/components/sections.tsx` – Hero, Why Pilates, Who can join, Why choose us, First session,
+`src/components/sections.tsx`: Hero, Why Pilates, Who can join, Why choose us, First session,
 Testimonials, FAQs, Final CTA, Location, Footer · `TrialForm.tsx` · `Header.tsx`

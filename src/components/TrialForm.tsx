@@ -7,7 +7,7 @@ import { Check } from "@/components/ui";
 
 const initial: TrialFormState = { status: "idle" };
 
-const ageGroups = ["14 – 19", "20 – 45", "45 – 60", "60+"];
+const ageGroups = ["14-19", "20-45", "45-60", "60+"];
 
 export default function TrialForm({
   source,
@@ -49,7 +49,7 @@ export default function TrialForm({
       action={action}
       noValidate
       className={`rounded-card border p-6 sm:p-8 ${
-        dark ? "border-ink-soft bg-[#33231a] text-cream" : "border-line bg-paper shadow-[0_20px_60px_-30px_rgba(42,27,20,0.35)]"
+        dark ? "border-ink-soft bg-[#24453a] text-cream" : "border-line bg-paper shadow-[0_20px_60px_-30px_rgba(29,58,47,0.35)]"
       }`}
     >
       <div className="mb-6 flex items-center justify-between gap-4">

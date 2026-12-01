@@ -4,8 +4,8 @@
 const IMG = (id: string) => `https://framerusercontent.com/images/${id}`;
 
 export const site = {
-  name: "Kandivali Pilates Studio", // TODO: your studio name
-  shortName: "KPS",
+  name: "Mior Pilates",
+  shortName: "MP",
   phone: "+91 98765 43210", // TODO
   whatsapp: "919876543210", // TODO: digits only, with country code
   email: "hello@example.com", // TODO
@@ -15,8 +15,8 @@ export const site = {
     line2: "Kandivali West, Mumbai, Maharashtra 400067", // TODO
   },
   hours: [
-    { days: "Mon – Sat", time: "6:30 AM – 9:00 PM" },
-    { days: "Sunday", time: "8:00 AM – 1:00 PM" },
+    { days: "Monday to Saturday", time: "6:30 AM to 9 PM" },
+    { days: "Sunday", time: "8 AM to 1 PM" },
   ],
   // TODO: replace with the "Embed a map" URL from Google Maps for your exact studio pin
   mapEmbed:
@@ -35,85 +35,85 @@ export const nav = [
 
 export const hero = {
   title: "Your first Pilates class is on us",
-  body: "Small-group classes coached by certified instructors. Build a stronger core, better posture and a calmer mind — no experience needed.",
+  body: "Reformer and mat classes in Kandivali West, in groups of six or fewer. Come in for one free session and see if it suits you.",
   image: IMG("JVzWYg70jasEz1rT1CjVxGWzk.jpg"),
   stats: [
-    { value: "6", label: "clients max per class" },
-    { value: "55 min", label: "guided sessions" },
+    { value: "6", label: "people per class, max" },
+    { value: "55 min", label: "per session" },
     { value: "₹0", label: "for your first class" },
   ],
 };
 
+export const whyPilates = {
+  title: "What Pilates does for your body",
+  body: "It's slow, controlled work that strengthens the muscles holding you upright. This is what people tend to notice in the first month or two.",
+  image: IMG("FYgJir1UjQdZFY08tj1tKTXqdk.jpg"),
+};
+
 export const benefits = [
   {
-    title: "Stronger core",
-    body: "Deep abdominal and back muscles do the work, so everyday lifting, bending and twisting feels easier.",
-    icon: "core",
+    title: "A stronger core",
+    body: "Your deep stomach and back muscles get trained properly, so lifting, bending and carrying feel easier.",
   },
   {
     title: "Better posture",
-    body: "Hours at a desk or on your phone add up. Pilates rebalances your spine and opens tight shoulders.",
-    icon: "posture",
+    body: "Long hours at a desk pull your shoulders forward. Pilates works the muscles that pull them back.",
   },
   {
-    title: "Flexibility & mobility",
-    body: "Controlled, lengthening movements improve range of motion in hips, hamstrings and spine.",
-    icon: "flex",
+    title: "Looser hips and hamstrings",
+    body: "Each movement takes you through a full range, so the stiffness eases off week by week.",
   },
   {
     title: "Less back pain",
-    body: "Low-impact strengthening supports the lower back — a common reason our clients first walk in.",
-    icon: "back",
+    body: "A lot of our members first came in for a sore lower back. A stronger core takes the load off it.",
   },
   {
-    title: "Toned, not bulky",
-    body: "Spring resistance builds long, lean strength across the whole body without heavy weights.",
-    icon: "tone",
+    title: "Strength without heavy weights",
+    body: "The reformer uses springs for resistance, so you get stronger without lifting anything heavy.",
   },
   {
-    title: "Calmer mind",
-    body: "Breath-led movement asks for focus. Most clients leave feeling clearer and less stressed.",
-    icon: "mind",
+    title: "A calmer head",
+    body: "You have to focus on your breathing and control. Most people leave feeling less wound up.",
   },
 ];
 
 export const audiences = [
-  { label: "Teens", ages: "14 – 19", body: "Posture, sports conditioning and body awareness." },
-  { label: "Adults", ages: "20 – 45", body: "Strength, tone and a break from desk life." },
-  { label: "Prime-timers", ages: "45 – 60", body: "Joint-friendly strength, balance and mobility." },
-  { label: "Seniors", ages: "60+", body: "Gentle, supported work for stability and confidence." },
+  { label: "Teens", ages: "14 to 19", body: "Posture, sports conditioning and body awareness." },
+  { label: "Adults", ages: "20 to 45", body: "Strength, tone and a break from sitting all day." },
+  { label: "Midlife", ages: "45 to 60", body: "Joint-friendly strength, balance and mobility." },
+  { label: "Seniors", ages: "60 and up", body: "Gentle, supported work for balance and confidence." },
 ];
 
 export const audienceNotes = [
-  "Never done Pilates? Most of our clients hadn't either.",
-  "Every exercise has an easier and harder version.",
-  "Pre/post-natal and injury recovery — tell us and we'll adapt.",
+  "Never done Pilates? Neither had most of our members.",
+  "Every exercise has an easier and a harder version.",
+  "Pregnant, postnatal or recovering from an injury? Tell us and we'll adjust.",
 ];
 
 export const usps = [
   {
     title: "Certified instructors",
-    body: "Every coach holds an internationally recognised Pilates certification.", // TODO: verify & name the certification
+    body: "Every instructor holds a recognised Pilates certification.", // TODO: name the certification
   },
   {
-    title: "Small groups, real attention",
-    body: "Maximum six people per class, so your form gets corrected in real time.",
+    title: "Six people per class",
+    body: "Small enough that your instructor sees every rep and corrects you as you go.",
   },
   {
-    title: "Fully equipped reformer studio",
-    body: "Studio-grade reformers, chairs and props — not just mats.",
+    title: "Proper reformer equipment",
+    body: "Studio-grade reformers, chairs and props, not just mats on the floor.",
   },
   {
-    title: "Personalised progressions",
-    body: "We note your goals and any injuries, then adjust each class to suit you.",
+    title: "Classes that fit you",
+    body: "We note your goals and any injuries, then plan each class around them.",
   },
   {
-    title: "Flexible timings",
-    body: "Early morning to late evening slots, six days a week, plus Sunday mornings.",
+    title: "Early and late slots",
+    body: "From 6:30 in the morning to 9 at night, Monday to Saturday, plus Sunday mornings.",
   },
   {
-    title: "Clean, calm space",
-    body: "Sanitised equipment after every class, air-conditioned studio, changing area.",
+    title: "Clean and air-conditioned",
+    body: "Equipment is wiped down after every class, and there's a changing area.",
   },
 ];
 
@@ -121,27 +121,27 @@ export const firstSession = {
   image: IMG("rlg4Zhse3R9I9sJGOkdmGjw87c.jpg"),
   steps: [
     {
-      time: "First 10 min",
-      title: "Welcome & quick chat",
-      body: "Arrive 10 minutes early. Your instructor asks about your goals, activity level and any injuries.",
+      time: "10 min",
+      title: "A quick chat",
+      body: "Get here 10 minutes early. Your instructor will ask about your goals, how active you are and any injuries.",
     },
     {
-      time: "Next 10 min",
-      title: "Reformer walkthrough",
-      body: "Learn how the springs, footbar and straps work, and how to get on and off safely.",
+      time: "10 min",
+      title: "Getting to know the reformer",
+      body: "We show you how the springs, footbar and straps work, and how to get on and off safely.",
     },
     {
       time: "30 min",
-      title: "Guided class",
-      body: "Foundational movements at your pace, with hands-on cues and easier options whenever you need them.",
+      title: "The class",
+      body: "Beginner movements at your own pace. Your instructor helps with your form and gives you easier options when you need them.",
     },
     {
-      time: "Last 5 min",
-      title: "Feedback & plan",
-      body: "We share what we noticed and suggest which class level fits you best. No pressure to sign up.",
+      time: "5 min",
+      title: "Feedback",
+      body: "We tell you what we noticed and which class level suits you. You don't have to sign up for anything.",
     },
   ],
-  bring: ["Comfortable, fitted workout clothes", "Grip socks (or buy at the studio)", "Water bottle", "Arrive on an empty-ish stomach"],
+  bring: ["Fitted, comfortable workout clothes", "Grip socks (we sell them too)", "A water bottle", "No heavy meal just before"],
 };
 
 // TODO: replace with real client reviews and photos (with their permission).
@@ -149,37 +149,37 @@ export const testimonials = [
   {
     name: "Priya S.",
     detail: "Member for 8 months",
-    quote: "My lower back pain is almost gone. The instructors notice everything and correct you gently.",
+    quote: "I'd had lower back pain for two years. Three months in, it's mostly gone. They're very careful about form.",
     image: IMG("kPWMXRaqhCi2yYVJAxDR1Tba5I.jpg"),
   },
   {
     name: "Rohan M.",
-    detail: "Runner, member for 1 year",
-    quote: "I came for core strength for running. Stayed because the small groups make every class feel personal.",
+    detail: "Runner, member for a year",
+    quote: "Started for my running. I've stayed because with only six people in the room, you actually get coached.",
     image: IMG("1SnGPi3imaSM45fOQJvitaJEJjQ.jpg"),
   },
   {
     name: "Anjali D.",
-    detail: "Started with the free trial",
-    quote: "I was nervous about the reformer, but the first session walked me through everything. Zero intimidation.",
+    detail: "Joined after the free trial",
+    quote: "Honestly I was scared of the machine. The first class was slow and patient, which really helped.",
     image: IMG("JjFwp9XxuWHjfMdKtiJG0OehhCE.jpg"),
   },
   {
     name: "Meera K.",
-    detail: "Post-natal client",
-    quote: "They adapted every exercise after my delivery. I feel stronger now than before pregnancy.",
+    detail: "Postnatal member",
+    quote: "After my delivery they changed nearly every exercise for me. I feel stronger now than before.",
     image: IMG("Hh0k5U1fffzOrEa4Jco7DUOgg6M.jpg"),
   },
   {
     name: "Vikram T.",
-    detail: "Desk job, member for 6 months",
-    quote: "My posture has visibly changed. Colleagues actually asked what I've been doing.",
+    detail: "Member for 6 months",
+    quote: "I sit at a laptop ten hours a day. My shoulders don't ache like they used to.",
     image: IMG("L9Bex0BOFwwFOZCEN6lKcATgv4M.jpg"),
   },
   {
     name: "Sneha R.",
     detail: "Member for 4 months",
-    quote: "Clean studio, flexible timings and coaches who remember your name and your injuries.",
+    quote: "They remember your name and which knee is the bad one. Small thing, but it matters.",
     image: IMG("bROiFl1qlsEBZEgXAWrv73rcFE4.jpg"),
   },
 ];
@@ -187,38 +187,38 @@ export const testimonials = [
 export const faqs = [
   {
     q: "Is the trial class really free?",
-    a: "Yes. Your first session costs nothing and there's no obligation to buy a package afterwards.",
+    a: "Yes. Your first session costs nothing, and you're not expected to buy a package afterwards.",
   },
   {
     q: "I've never done Pilates. Can I still join?",
-    a: "Absolutely. Most clients start as complete beginners. Your first session includes a full reformer walkthrough and every exercise has easier options.",
+    a: "Yes. Most of our members started as complete beginners. Your first session includes a full walkthrough of the reformer, and every exercise has an easier version.",
   },
   {
-    q: "What's the difference between Mat and Reformer Pilates?",
-    a: "Mat Pilates uses your body weight on the floor. Reformer Pilates uses a sliding carriage with springs for adjustable resistance and support — great for beginners and for building strength faster.",
+    q: "What's the difference between mat and reformer Pilates?",
+    a: "Mat Pilates uses your own body weight on the floor. Reformer Pilates uses a sliding carriage with springs, which can add resistance or give you support. Beginners often find the reformer easier to start on.",
   },
   {
-    q: "I have a back problem / injury. Is Pilates safe?",
-    a: "Pilates is often recommended for back care, but please mention any injury or medical condition in the form. For serious conditions, check with your doctor first; we'll adapt the session accordingly.",
+    q: "I've got a back problem or an injury. Is Pilates safe?",
+    a: "Pilates is often recommended for back care, but please mention any injury or condition in the form. For anything serious, check with your doctor first and we'll adapt the session.",
   },
   {
-    q: "How often should I come to see results?",
-    a: "Two to three sessions a week works best. Most clients feel a difference in posture and core strength within 4–6 weeks.",
+    q: "How often should I come?",
+    a: "Two or three times a week works best. Most people feel a difference in posture and core strength within four to six weeks.",
   },
   {
     q: "What should I wear?",
-    a: "Fitted, comfortable activewear and grip socks. Avoid loose clothing that can catch in the springs.",
+    a: "Fitted, comfortable workout clothes and grip socks. Loose clothing can catch in the springs.",
   },
   {
-    q: "Is it suitable during pregnancy?",
-    a: "Yes, with the right modifications. Please let us know your trimester and your doctor's guidance when you book.",
+    q: "Can I do it while pregnant?",
+    a: "Yes, with changes to some exercises. Let us know your trimester and what your doctor has advised when you book.",
   },
 ];
 
 export const finalCta = {
-  title: "Book your free trial class",
-  body: "Leave your details and we'll call you within 24 hours to confirm a time that suits you.",
+  title: "Book your free class",
+  body: "Leave your number and we'll call you within a day to find a time that works.",
   image: IMG("z8zgCYJceHjHXK43Sk1QvcFdWlI.jpg"),
 };
 
-export const timeSlots = ["Morning (6:30 – 11 AM)", "Afternoon (12 – 4 PM)", "Evening (5 – 9 PM)"];
+export const timeSlots = ["Morning (6:30 to 11 AM)", "Afternoon (12 to 4 PM)", "Evening (5 to 9 PM)"];

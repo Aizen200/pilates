@@ -29,8 +29,8 @@ function glassStyle(floating: boolean): React.CSSProperties {
           right: PILL_X,
           borderRadius: 999,
           borderColor: "rgba(255,255,255,0.7)",
-          backgroundColor: "rgba(251,249,243,0.93)",
-          boxShadow: "0 14px 40px -16px rgba(42,27,20,0.3), inset 0 1px 0 rgba(255,255,255,0.6)",
+          backgroundColor: "rgba(244,238,225,0.93)",
+          boxShadow: "0 14px 40px -16px rgba(29,58,47,0.3), inset 0 1px 0 rgba(255,255,255,0.6)",
         }
       : {
           top: 0,
@@ -38,9 +38,9 @@ function glassStyle(floating: boolean): React.CSSProperties {
           left: 0,
           right: 0,
           borderRadius: 0,
-          borderColor: "transparent transparent #e3dccb transparent",
-          backgroundColor: "rgba(251,249,243,0.92)",
-          boxShadow: "0 14px 40px -16px rgba(42,27,20,0)",
+          borderColor: "transparent transparent #dccfb6 transparent",
+          backgroundColor: "rgba(244,238,225,0.92)",
+          boxShadow: "0 14px 40px -16px rgba(29,58,47,0)",
         }),
   };
 }
@@ -97,17 +97,22 @@ export default function Header() {
 
       <div className="relative mx-auto flex h-full max-w-340 items-center justify-between gap-6 px-7 sm:px-10">
         {/* Logo */}
-        <a href="#top" className="group flex min-w-0 flex-1 items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink font-display text-[11px] font-semibold tracking-wide text-sun transition-transform duration-300 group-hover:-rotate-12">
-            {site.shortName.slice(0, 2)}
-          </span>
-          <span className="truncate font-display text-[20px] font-semibold tracking-tight sm:text-[24px]">
+        <a href="#top" className="group flex min-w-0 flex-1 items-center gap-2.5" onClick={() => setOpen(false)}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.jpg"
+            alt={`${site.name} logo`}
+            width={48}
+            height={48}
+            className="size-10 shrink-0 rounded-lg object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          <span className="truncate font-display text-[19px] font-semibold tracking-tight sm:text-[21px]">
             {brandFirst} <span className="hidden text-muted min-[420px]:inline">{brandRest.join(" ")}</span>
           </span>
         </a>
 
         {/* Links */}
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
+        <nav className="hidden items-center gap-9 xl:flex" aria-label="Main">
           {nav.map((n) => {
             const isActive = active === n.href;
             return (
@@ -115,11 +120,19 @@ export default function Header() {
                 key={n.href}
                 href={n.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`whitespace-nowrap rounded-full px-3 py-2 text-[16px] font-medium text-ink transition-colors duration-300 hover:bg-ink/[0.06] ${
-                  isActive ? "bg-ink/[0.06]" : ""
+                className={`group/link relative whitespace-nowrap py-1.5 text-[15px] font-medium transition-colors duration-300 hover:text-ink ${
+                  isActive ? "text-ink" : "text-ink/70"
                 }`}
               >
                 {n.label}
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] rounded-full bg-sun-deep transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] ${
+                    isActive
+                      ? "origin-left scale-x-100"
+                      : "origin-right scale-x-0 group-hover/link:origin-left group-hover/link:scale-x-100"
+                  }`}
+                />
               </a>
             );
           })}
@@ -129,11 +142,11 @@ export default function Header() {
         <div className="flex flex-1 items-center justify-end gap-2">
           <a
             href="#book"
-            className="btn-arrow hidden items-center gap-3 rounded-full bg-ink py-1.5 pl-6 pr-1.5 font-medium text-sun hover:bg-ink-soft sm:inline-flex"
+            className="btn-arrow hidden items-center gap-2.5 rounded-full bg-ink py-1 pl-5 pr-1 text-[15px] font-medium text-cream hover:bg-ink-soft sm:inline-flex"
           >
             Book a free trial
-            <span className="grid size-9 place-items-center overflow-hidden rounded-full bg-sun text-ink">
-              <svg viewBox="0 0 16 16" className="arrow-cycle size-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+            <span className="grid size-8 place-items-center overflow-hidden rounded-full bg-sun text-ink">
+              <svg viewBox="0 0 16 16" className="arrow-cycle size-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
                 <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
@@ -165,8 +178,8 @@ export default function Header() {
           right: PILL_X,
           borderRadius: 28,
           border: "1px solid rgba(255,255,255,0.7)",
-          backgroundColor: "rgba(251,249,243,0.96)",
-          boxShadow: "0 18px 40px -18px rgba(42,27,20,0.35)",
+          backgroundColor: "rgba(244,238,225,0.96)",
+          boxShadow: "0 18px 40px -18px rgba(29,58,47,0.35)",
           transition: `grid-template-rows 0.5s ${EASE}, opacity 0.35s ${EASE}`,
           ...blur,
         }}

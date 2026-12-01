@@ -5,7 +5,7 @@ import {
   FirstSession,
   Footer,
   Hero,
-  MarqueeBand,
+  Marquee,
   MobileCtaBar,
   Testimonials,
   WhoCanJoin,
@@ -19,7 +19,7 @@ export default function Home() {
       <Header />
       <main className="pb-20 sm:pb-0">
         <Hero />
-        <MarqueeBand />
+        <Marquee />
         <WhyPilates />
         <WhoCanJoin />
         <WhyUs />
