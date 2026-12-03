@@ -162,43 +162,45 @@ export function Marquee() {
 /* ------------------------------ Why Pilates ------------------------------ */
 const benefitIcons = ["core", "posture", "flex", "back", "tone", "mind"];
 
+const benefitImages = [
+  "https://framerusercontent.com/images/FYgJir1UjQdZFY08tj1tKTXqdk.jpg",
+  "https://framerusercontent.com/images/JVzWYg70jasEz1rT1CjVxGWzk.jpg",
+  "https://framerusercontent.com/images/rlg4Zhse3R9I9sJGOkdmGjw87c.jpg",
+  "https://framerusercontent.com/images/z8zgCYJceHjHXK43Sk1QvcFdWlI.jpg",
+];
+
 export function WhyPilates() {
   return (
-    <Section id="why-pilates" className="bg-paper">
-      <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading title={whyPilates.title} body={whyPilates.body} />
-          <div data-reveal="clip" className="parallax relative hidden aspect-4/3 overflow-hidden rounded-panel bg-sand lg:block">
-            <Image
-              src={whyPilates.image}
-              alt="Three reformers stored upright against a sunlit studio wall"
-              fill
-              sizes="40vw"
-              className="object-cover"
-            />
-          </div>
-        </div>
+    <section id="why-pilates" className="overflow-hidden bg-paper py-16 sm:py-22">
+      <div className="mx-auto max-w-340 px-4 sm:px-8">
+        <SectionHeading title={whyPilates.title} body={whyPilates.body} />
+      </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          {benefits.map((b, i) => (
+      <div className="marquee overflow-hidden" data-reveal>
+        <div className="marquee-track" style={{ "--speed": "45s" } as CSSProperties}>
+          {[...benefits, ...benefits].map((b, i) => (
             <article
-              key={b.title}
-              data-reveal
-              style={d(i % 2)}
-              className="lift rounded-card border border-line bg-cream p-6 hover:border-stone sm:p-7"
+              key={`${b.title}-${i}`}
+              className="group mr-5 w-80 shrink-0 overflow-hidden rounded-card border border-line bg-cream transition-colors hover:border-sun/70 sm:w-88"
             >
-              <div className="flex items-center gap-4 sm:block">
-                <div className="lift-icon grid size-11 shrink-0 place-items-center rounded-[14px] bg-sun-soft text-ink sm:size-12">
-                  <Icon name={benefitIcons[i % benefitIcons.length]} className="size-6" />
-                </div>
-                <h3 className="font-display text-[21px] font-medium tracking-tight sm:mt-8 sm:text-[22px]">{b.title}</h3>
+              <div className="relative aspect-4/3 w-full overflow-hidden bg-sand">
+                <Image
+                  src={benefitImages[i % benefitImages.length]}
+                  alt={b.title}
+                  fill
+                  sizes="352px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-              <p className="mt-3 leading-relaxed text-muted sm:mt-2">{b.body}</p>
+              <div className="p-6">
+                <h3 className="font-display text-[21px] font-medium tracking-tight text-ink sm:text-[22px]">{b.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{b.body}</p>
+              </div>
             </article>
           ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
 
