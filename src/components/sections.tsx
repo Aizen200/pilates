@@ -212,7 +212,7 @@ export function WhoCanJoin() {
   return (
     <Section id="who-can-join">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div>
+        <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             title="You don't need to be fit to start"
             body="We teach complete beginners every week, from school students to people in their seventies."
