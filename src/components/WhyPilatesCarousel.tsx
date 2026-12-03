@@ -18,8 +18,10 @@ export default function WhyPilatesCarousel() {
 
   useEffect(() => {
     let frame = 0;
+    let currentX = 0;
+    let targetX = 0;
 
-    const update = () => {
+    const computeTarget = () => {
       const section = sectionRef.current;
       const track = trackRef.current;
       if (!section || !track) return;
@@ -28,21 +30,41 @@ export default function WhyPilatesCarousel() {
       const vh = window.innerHeight;
       const maxScroll = Math.max(0, track.scrollWidth - window.innerWidth + 64);
 
-      // Progress 0 -> 1 as the section travels through the viewport
-      const totalTravel = vh + rect.height;
-      const progress = Math.min(1, Math.max(0, (vh - rect.top) / totalTravel));
-      const scrollX = progress * maxScroll * 1.15 + manualOffset;
-      const clamped = Math.min(maxScroll, Math.max(0, scrollX));
+      // Start moving as soon as the section enters the lower viewport,
+      // and finish by the time it leaves the upper viewport.
+      const start = vh * 0.9;
+      const end = -rect.height * 0.4;
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+      targetX = Math.min(maxScroll, Math.max(0, progress * maxScroll + manualOffset));
+    };
 
-      track.style.transform = `translate3d(${-clamped}px, 0, 0)`;
+    const tick = () => {
+      const track = trackRef.current;
+      if (!track) return;
+
+      currentX += (targetX - currentX) * 0.18;
+      track.style.transform = `translate3d(${-currentX.toFixed(2)}px, 0, 0)`;
+
+      if (Math.abs(targetX - currentX) > 0.2) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        currentX = targetX;
+        track.style.transform = `translate3d(${-currentX}px, 0, 0)`;
+        frame = 0;
+      }
     };
 
     const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
+      computeTarget();
+      if (!frame) frame = requestAnimationFrame(tick);
     };
 
-    update();
+    computeTarget();
+    currentX = targetX;
+    if (trackRef.current) {
+      trackRef.current.style.transform = `translate3d(${-currentX}px, 0, 0)`;
+    }
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     return () => {
