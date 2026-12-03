@@ -46,7 +46,7 @@ export function SectionHeading({
   );
 }
 
-/** The one tick used site-wide: yellow circle, dark tick. Size it with a size-* class. */
+/** The one tick used site-wide: champagne gold circle, deep emerald tick. Size it with a size-* class. */
 export function Check({ className = "size-6" }: { className?: string }) {
   return (
     <svg viewBox="0 0 28 28" className={`shrink-0 ${className}`} fill="none" aria-hidden>

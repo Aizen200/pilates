@@ -1,4 +1,6 @@
 import Header from "@/components/Header";
+import TrialModal from "@/components/TrialModal";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import {
   Faqs,
   FinalCta,
@@ -30,6 +32,8 @@ export default function Home() {
       </main>
       <Footer />
       <MobileCtaBar />
+      <TrialModal />
+      <WhatsAppFloat />
     </>
   );
 }

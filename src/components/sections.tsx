@@ -50,21 +50,20 @@ export function Hero() {
   const words = lead.split(" ");
   return (
     <section id="top" className="px-4 pb-16 pt-5 sm:px-8 sm:pb-22 sm:pt-8">
-      <div className="mx-auto grid max-w-340 items-start gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-        {/* Free trial + headline + photo */}
+      <div className="mx-auto grid max-w-340 items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        {/* Copy + CTAs + Stats */}
         <div className="text-center sm:text-left">
-          <h1 className="font-display text-[42px] font-medium leading-[1.02] tracking-[-0.02em] sm:text-[64px] xl:text-[76px]">
+          <p className="rise mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-sun-deep" style={d(0)}>
+            Kandivali West · Reformer &amp; Mat Studio
+          </p>
+          <h1 className="font-display text-[42px] font-normal leading-[1.04] tracking-[-0.02em] sm:text-[62px] xl:text-[74px]">
             {words.map((w, i) => (
               <span key={i} className="rise inline-block" style={d(i, 70)}>
                 {w}&nbsp;
               </span>
             ))}
-            <span className="rise relative inline-block whitespace-nowrap" style={d(words.length, 70)}>
-              <span className="relative z-10">on us</span>
-              <span
-                className="underline-grow absolute -inset-x-1 bottom-[0.06em] z-0 h-[0.3em] rounded-full bg-sun"
-                aria-hidden
-              />
+            <span className="rise relative inline-block whitespace-nowrap italic text-sun-deep" style={d(words.length, 70)}>
+              on us
             </span>
           </h1>
 
@@ -75,77 +74,56 @@ export function Hero() {
           <ul className="rise mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted sm:mt-6 sm:justify-start" style={d(5)}>
             {["No experience needed", "No payment", "We call you back within a day"].map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <Check className="size-6" /> {t}
+                <Check className="size-5" /> {t}
               </li>
             ))}
           </ul>
 
-          {/* Mobile-only CTAs (desktop has the form beside the headline) */}
-          <div className="rise mt-7 grid gap-2.5 sm:hidden" style={d(6)}>
-            <a href="#register" className="btn-arrow flex items-center justify-center gap-3 rounded-full bg-ink py-1.5 pl-6 pr-1.5 font-medium text-sun">
-              <span className="flex-1 pl-9 text-center">Claim your free class</span>
-              <ArrowCircle />
+          <div className="rise mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={d(6)}>
+            <a
+              href="#book"
+              className="btn-arrow flex items-center justify-center gap-3 rounded-full bg-ink py-1.5 pl-6 pr-1.5 font-medium text-paper transition hover:bg-ink-soft sm:w-fit"
+            >
+              <span>Claim your free class</span>
+              <ArrowCircle className="bg-sun text-paper" />
             </a>
             <a
               href={`https://wa.me/${site.whatsapp}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-arrow flex items-center justify-center gap-3 rounded-full border border-ink py-1.5 pl-6 pr-1.5 font-medium text-ink"
+              className="btn-arrow flex items-center justify-center gap-3 rounded-full border border-ink/30 py-3 px-6 text-sm font-medium text-ink transition hover:border-ink sm:w-fit"
             >
-              <span className="flex-1 pl-9 text-center">Ask on WhatsApp</span>
-              <ArrowCircle className="bg-ink text-sun" />
+              <span>Ask on WhatsApp</span>
             </a>
           </div>
 
-          <div className="rise relative mt-6 sm:mt-10" style={d(6)}>
-            <div className="zoom-img relative aspect-6/5 w-full overflow-hidden rounded-panel bg-sand sm:aspect-16/10">
-              <Image
-                src={hero.image}
-                alt="A client doing a leg exercise on a Pilates reformer in a sunlit studio"
-                fill
-                priority
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="hero-zoom object-cover object-[50%_65%]"
-              />
-            </div>
-
-            <dl className="mt-6 grid grid-cols-3 border-t border-ink/15 pt-5 text-center sm:text-left">
-              {hero.stats.map((s, i) => (
-                <div key={s.label} className={i === 0 ? "sm:pr-6" : "border-l border-ink/15 sm:px-6"}>
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="whitespace-nowrap font-display text-[26px] font-medium tabular-nums sm:text-[30px]">
-                    <Stat value={s.value} />
-                  </dd>
-                  <dd className="mt-0.5 text-[13px] leading-tight text-muted" aria-hidden>
-                    {s.label}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            {/* Floating, slowly spinning "free trial" badge */}
-            <div className="absolute -right-3 -top-10 hidden size-28 sm:block lg:-right-8">
-              <div className="float relative size-full drop-shadow-[0_14px_24px_rgba(29,58,47,0.18)]">
-                <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 size-full" aria-hidden>
-                  <defs>
-                    <path id="badge-circle" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
-                  </defs>
-                  <circle cx="50" cy="50" r="49" className="fill-ink" />
-                  <text className="fill-sun font-sans text-[10.5px] font-semibold uppercase" letterSpacing="2.6">
-                    <textPath href="#badge-circle" textLength="230" lengthAdjust="spacing">
-                      Free trial • Free trial • Free trial •
-                    </textPath>
-                  </text>
-                </svg>
-                <span className="absolute inset-0 grid place-items-center font-display text-xl font-semibold text-cream">₹0</span>
+          <dl className="rise mt-10 grid grid-cols-3 border-t border-line pt-6 text-center sm:text-left" style={d(7)}>
+            {hero.stats.map((s, i) => (
+              <div key={s.label} className={i === 0 ? "sm:pr-6" : "border-l border-line sm:px-6"}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="whitespace-nowrap font-display text-[26px] font-medium tabular-nums sm:text-[30px]">
+                  <Stat value={s.value} />
+                </dd>
+                <dd className="mt-0.5 text-[13px] leading-tight text-muted" aria-hidden>
+                  {s.label}
+                </dd>
               </div>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
 
-        {/* Registration form */}
-        <div id="register" className="rise lg:sticky lg:top-24" style={d(3)}>
-          <TrialForm source="hero" />
+        {/* Hero photograph */}
+        <div className="rise relative" style={d(3)}>
+          <div className="zoom-img relative aspect-4/5 w-full overflow-hidden rounded-panel border border-line/70 bg-sand sm:aspect-5/4 lg:aspect-4/5">
+            <Image
+              src={hero.image}
+              alt="A client doing a leg exercise on a Pilates reformer in a sunlit studio"
+              fill
+              priority
+              sizes="(min-width: 1024px) 46vw, 100vw"
+              className="hero-zoom object-cover object-[50%_60%]"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -384,22 +362,33 @@ export function FirstSession() {
 }
 
 /* ------------------------------ Testimonials ----------------------------- */
-const quoteStyles = [
-  { card: "border border-line bg-cream", sub: "text-muted" },
-  { card: "bg-sun-soft", sub: "text-muted" },
-  { card: "bg-ink text-cream", sub: "text-clay" },
-];
-
-function Quote({ t, i, className = "" }: { t: (typeof testimonials)[number]; i: number; className?: string }) {
-  const s = quoteStyles[i % quoteStyles.length];
+function Quote({ t, className = "" }: { t: (typeof testimonials)[number]; className?: string }) {
   return (
-    <figure className={`flex flex-col justify-between rounded-card ${s.card} ${className}`}>
-      <blockquote className="text-[17px] leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
-      <figcaption className="mt-6 flex items-center gap-3">
-        <Image src={t.image} alt={`Portrait of ${t.name}`} width={44} height={44} className="size-11 rounded-full object-cover" />
+    <figure
+      className={`group flex h-full flex-col justify-between rounded-card border border-line bg-cream/60 p-7 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-sun/60 hover:bg-paper hover:shadow-[0_18px_40px_-20px_rgba(19,49,38,0.16)] ${className}`}
+    >
+      <div>
+        <span
+          className="inline-block origin-left font-display text-4xl leading-none text-sun transition-transform duration-300 group-hover:scale-110 group-hover:text-sun-deep"
+          aria-hidden
+        >
+          &ldquo;
+        </span>
+        <blockquote className="mt-2 text-[16px] leading-relaxed text-ink-soft">
+          {t.quote}
+        </blockquote>
+      </div>
+      <figcaption className="mt-6 flex items-center gap-3.5 border-t border-line/70 pt-5">
+        <Image
+          src={t.image}
+          alt={`Portrait of ${t.name}`}
+          width={44}
+          height={44}
+          className="size-11 rounded-full object-cover ring-2 ring-transparent transition-all duration-300 group-hover:scale-105 group-hover:ring-sun/50"
+        />
         <div className="text-left">
-          <div className="font-semibold">{t.name}</div>
-          <div className={`text-sm ${s.sub}`}>{t.detail}</div>
+          <div className="text-sm font-semibold text-ink">{t.name}</div>
+          <div className="text-xs text-muted">{t.detail}</div>
         </div>
       </figcaption>
     </figure>
@@ -407,41 +396,20 @@ function Quote({ t, i, className = "" }: { t: (typeof testimonials)[number]; i: 
 }
 
 export function Testimonials() {
-  const half = Math.ceil(testimonials.length / 2);
-  const rows = [testimonials.slice(0, half), testimonials.slice(half)];
   return (
-    <section id="testimonials" className="overflow-hidden bg-paper py-16 sm:py-22">
-      <div className="mx-auto max-w-340 px-4 sm:px-8">
-        <SectionHeading title="What our members say" />
-      </div>
-
-      {/* Mobile: stacked cards */}
-      <div className="grid gap-3 px-4 sm:hidden">
+    <Section id="testimonials" className="bg-paper">
+      <SectionHeading
+        title="What our members say"
+        body="Real stories from neighbours in Kandivali who started with a free trial."
+      />
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {testimonials.map((t, i) => (
-          <div key={t.name} data-reveal style={d(i % 2)}>
-            <Quote t={t} i={i} className="p-6" />
+          <div key={t.name} data-reveal style={d(i % 3, 80)}>
+            <Quote t={t} />
           </div>
         ))}
       </div>
-
-      {/* Tablet & desktop: two auto-scrolling rows moving in opposite directions */}
-      <div className="hidden gap-4 sm:grid" data-reveal>
-        {rows.map((row, r) => (
-          <div key={r} className="marquee overflow-hidden">
-            <div className="marquee-track" style={{ "--speed": "60s" } as CSSProperties} {...(r === 1 ? { "data-reverse": "" } : {})}>
-              {[...row, ...row, ...row, ...row].map((t, i) => (
-                <Quote
-                  key={i}
-                  t={t}
-                  i={(i % row.length) + r * half}
-                  className="mr-4 w-95 shrink-0 p-7 transition-transform duration-500 hover:-rotate-1 hover:scale-[1.02]"
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
+    </Section>
   );
 }
 

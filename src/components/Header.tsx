@@ -29,8 +29,8 @@ function glassStyle(floating: boolean): React.CSSProperties {
           right: PILL_X,
           borderRadius: 999,
           borderColor: "rgba(255,255,255,0.7)",
-          backgroundColor: "rgba(244,238,225,0.93)",
-          boxShadow: "0 14px 40px -16px rgba(29,58,47,0.3), inset 0 1px 0 rgba(255,255,255,0.6)",
+          backgroundColor: "rgba(248,246,240,0.93)",
+          boxShadow: "0 14px 40px -16px rgba(19,49,38,0.18), inset 0 1px 0 rgba(255,255,255,0.6)",
         }
       : {
           top: 0,
@@ -38,9 +38,9 @@ function glassStyle(floating: boolean): React.CSSProperties {
           left: 0,
           right: 0,
           borderRadius: 0,
-          borderColor: "transparent transparent #dccfb6 transparent",
-          backgroundColor: "rgba(244,238,225,0.92)",
-          boxShadow: "0 14px 40px -16px rgba(29,58,47,0)",
+          borderColor: "transparent transparent #e0d9ca transparent",
+          backgroundColor: "rgba(248,246,240,0.92)",
+          boxShadow: "0 14px 40px -16px rgba(19,49,38,0)",
         }),
   };
 }

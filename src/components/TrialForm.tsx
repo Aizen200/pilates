@@ -49,7 +49,7 @@ export default function TrialForm({
       action={action}
       noValidate
       className={`rounded-card border p-6 sm:p-8 ${
-        dark ? "border-ink-soft bg-[#24453a] text-cream" : "border-line bg-paper shadow-[0_20px_60px_-30px_rgba(29,58,47,0.35)]"
+        dark ? "border-ink-soft bg-ink-soft text-cream" : "border-line bg-paper shadow-[0_20px_60px_-30px_rgba(19,49,38,0.18)]"
       }`}
     >
       <div className="mb-6 flex items-center justify-between gap-4">

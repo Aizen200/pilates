@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f4eee1;
-  --color-paper: #faf6ec;
-  --color-sand: #e9dfcb;
-  --color-line: #dccfb6;
-  --color-stone: #b5a481;
-  --color-clay: #d3c6a6;
-  --color-ink: #1d3a2f;
-  --color-ink-soft: #2a4b3e;
-  --color-muted: #55625a;
-  --color-sun: #d4b26a;
-  --color-sun-deep: #bf9a4a;
-  --color-sun-soft: #efe1bb;
+  --color-cream: #f8f6f0;
+  --color-paper: #fdfcf9;
+  --color-sand: #eee9de;
+  --color-line: #e0d9ca;
+  --color-stone: #9e9687;
+  --color-clay: #cfc7b4;
+  --color-ink: #133126;
+  --color-ink-soft: #1d4234;
+  --color-muted: #56635c;
+  --color-sun: #c9a55a;
+  --color-sun-deep: #b38d3f;
+  --color-sun-soft: #f2ead7;
   --color-leaf: #4d7a5c;
   --color-leaf-soft: #dfe7d6;
   --color-rose: #a3362b;
   --color-rose-soft: #f8e4de;
 
-  --font-display: "Clash Display", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 22px;
-  --radius-panel: 28px;
+  --radius-card: 16px;
+  --radius-panel: 20px;
 }
 
 html {
@@ -64,8 +64,8 @@ details > summary::-webkit-details-marker {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(ellipse 55% 45% at 50% 45%, rgb(212 178 106 / 0.12), transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, #133a2a, #0a2219 75%);
+    radial-gradient(ellipse 55% 45% at 50% 45%, rgb(201 165 90 / 0.14), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, #133126, #0a1d16 75%);
   animation:
     loader-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.5s forwards,
     loader-away 0.05s linear 2.3s forwards;
