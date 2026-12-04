@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { benefits, whyPilates } from "@/content/site";
 
 const benefitImages = [
@@ -12,14 +12,64 @@ const benefitImages = [
 ];
 
 export default function WhyPilatesCarousel() {
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let lastScrollY = window.scrollY;
+    let velocity = 0;
+    let frame = 0;
+
+    const tick = () => {
+      const track = trackRef.current;
+      if (!track || Math.abs(velocity) < 0.15) {
+        velocity = 0;
+        frame = 0;
+        return;
+      }
+
+      track.scrollLeft += velocity;
+      velocity *= 0.88;
+      frame = requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      const deltaY = currentY - lastScrollY;
+      lastScrollY = currentY;
+
+      const section = sectionRef.current;
+      if (!section) return;
+
+      const rect = section.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!inView) return;
+
+      // Ignore slow/gentle scrolls; only move when the user scrolls briskly/fast,
+      // with speed proportional to scroll velocity.
+      if (Math.abs(deltaY) < 4) return;
+
+      const boost = Math.min(2.5, Math.abs(deltaY) / 14);
+      velocity += deltaY * 0.35 * boost;
+
+      if (!frame) {
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   const scroll = (dir: -1 | 1) => {
     trackRef.current?.scrollBy({ left: dir * 372, behavior: "smooth" });
   };
 
   return (
-    <section id="why-pilates" className="bg-paper py-16 sm:py-22">
+    <section ref={sectionRef} id="why-pilates" className="bg-paper py-16 sm:py-22">
       <div className="mx-auto max-w-340 px-4 sm:px-8">
         <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:flex-row sm:items-end">
           <div className="max-w-2xl text-center sm:text-left">
@@ -65,12 +115,12 @@ export default function WhyPilatesCarousel() {
 
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden"
+        className="flex gap-5 overflow-x-auto px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden"
       >
         {benefits.map((b, i) => (
           <article
             key={b.title}
-            className="group w-80 shrink-0 snap-start overflow-hidden rounded-card border border-line bg-cream transition-colors hover:border-sun/70 sm:w-88"
+            className="group w-80 shrink-0 overflow-hidden rounded-card border border-line bg-cream transition-colors hover:border-sun/70 sm:w-88"
           >
             <div className="relative aspect-4/3 w-full overflow-hidden bg-sand">
               <Image

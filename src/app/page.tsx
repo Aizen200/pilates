@@ -9,6 +9,7 @@ import {
   Hero,
   Marquee,
   MobileCtaBar,
+  Packages,
   Testimonials,
   WhoCanJoin,
   WhyPilates,
@@ -26,6 +27,7 @@ export default function Home() {
         <WhoCanJoin />
         <WhyUs />
         <FirstSession />
+        <Packages />
         <Testimonials />
         <Faqs />
         <FinalCta />

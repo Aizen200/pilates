@@ -1,13 +1,11 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import Icon from "@/components/Icon";
+import WhyPilatesCarousel from "@/components/WhyPilatesCarousel";
 import TrialForm from "@/components/TrialForm";
 import { Check, Section, SectionHeading } from "@/components/ui";
 import {
   audienceNotes,
   audiences,
-  benefits,
-  whyPilates,
   faqs,
   finalCta,
   firstSession,
@@ -160,48 +158,8 @@ export function Marquee() {
 }
 
 /* ------------------------------ Why Pilates ------------------------------ */
-const benefitIcons = ["core", "posture", "flex", "back", "tone", "mind"];
-
-const benefitImages = [
-  "https://framerusercontent.com/images/FYgJir1UjQdZFY08tj1tKTXqdk.jpg",
-  "https://framerusercontent.com/images/JVzWYg70jasEz1rT1CjVxGWzk.jpg",
-  "https://framerusercontent.com/images/rlg4Zhse3R9I9sJGOkdmGjw87c.jpg",
-  "https://framerusercontent.com/images/z8zgCYJceHjHXK43Sk1QvcFdWlI.jpg",
-];
-
 export function WhyPilates() {
-  return (
-    <section id="why-pilates" className="overflow-hidden bg-paper py-16 sm:py-22">
-      <div className="mx-auto max-w-340 px-4 sm:px-8">
-        <SectionHeading title={whyPilates.title} body={whyPilates.body} />
-      </div>
-
-      <div className="marquee overflow-hidden" data-reveal>
-        <div className="marquee-track" style={{ "--speed": "45s" } as CSSProperties}>
-          {[...benefits, ...benefits].map((b, i) => (
-            <article
-              key={`${b.title}-${i}`}
-              className="group mr-5 w-80 shrink-0 overflow-hidden rounded-card border border-line bg-cream transition-colors hover:border-sun/70 sm:w-88"
-            >
-              <div className="relative aspect-4/3 w-full overflow-hidden bg-sand">
-                <Image
-                  src={benefitImages[i % benefitImages.length]}
-                  alt={b.title}
-                  fill
-                  sizes="352px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="p-6">
-                <h3 className="font-display text-[21px] font-medium tracking-tight text-ink sm:text-[22px]">{b.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{b.body}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <WhyPilatesCarousel />;
 }
 
 /* ------------------------------ Who can join ----------------------------- */
@@ -358,6 +316,94 @@ export function FirstSession() {
             </ul>
           </div>
         </div>
+      </div>
+    </Section>
+  );
+}
+
+/* -------------------------------- Packages ------------------------------- */
+const packages = [
+  {
+    sessions: "12 Sessions",
+    actualTotal: "₹18,000",
+    actualPerClass: "₹1,500 / class",
+    offerTotal: "₹12,000",
+    offerPerClass: "₹1,000 / class",
+    featured: false,
+  },
+  {
+    sessions: "24 Sessions",
+    actualTotal: "₹26,500",
+    actualPerClass: "₹1,104 / class",
+    offerTotal: "₹21,600",
+    offerPerClass: "₹900 / class",
+    featured: true,
+  },
+  {
+    sessions: "36 Sessions",
+    actualTotal: "₹37,800",
+    actualPerClass: "₹1,050 / class",
+    offerTotal: "₹30,600",
+    offerPerClass: "₹850 / class",
+    featured: false,
+  },
+];
+
+export function Packages() {
+  return (
+    <Section id="packages">
+      <SectionHeading
+        title="Introductory session packages"
+        body="Try your first class for ₹0. If you decide to continue, choose a pack that fits your routine."
+      />
+      <div className="grid gap-5 lg:grid-cols-3">
+        {packages.map((p, i) => (
+          <article
+            key={p.sessions}
+            data-reveal
+            style={d(i, 80)}
+            className={`flex flex-col justify-between rounded-card border p-7 transition-all duration-300 hover:-translate-y-1 ${
+              p.featured
+                ? "border-ink bg-ink text-cream shadow-[0_22px_50px_-24px_rgba(19,49,38,0.45)]"
+                : "border-line bg-paper text-ink hover:border-sun/70"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-display text-2xl font-medium tracking-tight">{p.sessions}</h3>
+                {p.featured && (
+                  <span className="rounded-full bg-sun px-3 py-1 text-xs font-semibold text-ink">
+                    Most popular
+                  </span>
+                )}
+              </div>
+
+              <div className={`mt-6 border-t pt-5 ${p.featured ? "border-cream/15" : "border-line"}`}>
+                <div className={`flex items-baseline gap-2 text-sm ${p.featured ? "text-clay" : "text-muted"}`}>
+                  <span className="line-through">{p.actualTotal}</span>
+                  <span>({p.actualPerClass})</span>
+                </div>
+                <div className="mt-2 flex items-baseline gap-2.5">
+                  <span className="font-display text-4xl font-semibold tracking-tight">{p.offerTotal}</span>
+                  <span className={`text-sm font-medium ${p.featured ? "text-sun" : "text-sun-deep"}`}>
+                    Offer · {p.offerPerClass}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="#book"
+              className={`mt-8 flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition ${
+                p.featured
+                  ? "bg-sun text-ink hover:bg-sun-soft"
+                  : "border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-cream"
+              }`}
+            >
+              Start with a free trial
+            </a>
+          </article>
+        ))}
       </div>
     </Section>
   );
