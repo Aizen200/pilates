@@ -19,7 +19,7 @@ import {
 /** Stagger delay helper for reveal / rise animations. */
 const d = (i: number, step = 90): CSSProperties => ({ "--d": `${i * step}ms` }) as CSSProperties;
 
-/** Splits "55 min" / "₹0" into prefix, number and suffix so the number can count up. */
+/** Splits "50 min" / "₹0" into prefix, number and suffix so the number can count up. */
 function Stat({ value }: { value: string }) {
   const m = value.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/);
   if (!m) return <>{value}</>;
@@ -54,13 +54,16 @@ export function Hero() {
           <p className="rise mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-sun-deep" style={d(0)}>
             Kandivali West · Reformer &amp; Mat Studio
           </p>
-          <h1 className="font-display text-[42px] font-normal leading-[1.04] tracking-[-0.02em] sm:text-[62px] xl:text-[74px]">
+          <h1
+            aria-label={hero.title}
+            className="font-display text-[42px] font-normal leading-[1.04] tracking-[-0.02em] sm:text-[62px] xl:text-[74px]"
+          >
             {words.map((w, i) => (
-              <span key={i} className="rise inline-block" style={d(i, 70)}>
+              <span key={i} aria-hidden className="rise inline-block" style={d(i, 70)}>
                 {w}&nbsp;
               </span>
             ))}
-            <span className="rise relative inline-block whitespace-nowrap italic text-sun-deep" style={d(words.length, 70)}>
+            <span aria-hidden className="rise relative inline-block whitespace-nowrap italic text-sun-deep" style={d(words.length, 70)}>
               on us
             </span>
           </h1>
@@ -264,7 +267,7 @@ export function FirstSession() {
         <div className="lg:sticky lg:top-24 lg:self-start">
           <SectionHeading
             title="What happens in your first class"
-            body="It runs for about 55 minutes, and nobody will throw you in at the deep end."
+            body="It runs for about 50 minutes, and nobody will throw you in at the deep end."
           />
           <div data-reveal="clip" className="parallax relative aspect-4/3 overflow-hidden rounded-panel bg-sand">
             <Image
@@ -656,11 +659,11 @@ export function Footer() {
                 className="size-10 shrink-0 rounded-lg object-cover ring-1 ring-sun/30"
               />
               <span className="font-display text-[21px] font-semibold tracking-tight">
-                {brandFirst} <span className="text-clay/70">{brandRest.join(" ")}</span>
+                {brandFirst} {brandRest.join(" ")}
               </span>
             </a>
             <p className="mt-4 max-w-sm text-pretty text-[15px] leading-relaxed text-cream/60">
-              Reformer and mat classes in groups of six or fewer, 55-minute guided sessions, and a free first class for every
+              Reformer and mat classes in groups of six or fewer, 50-minute guided sessions, and a free first class for every
               new member. Teens to seniors welcome.
             </p>
           </div>

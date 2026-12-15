@@ -1,13 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Loader from "@/components/Loader";
-import Motion from "@/components/Motion";
 import { site } from "@/content/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: `Free Pilates Trial in Kandivali | ${site.name}`,
   description:
-    "Book a free Reformer & Mat Pilates trial class in Kandivali West, Mumbai. Small groups, certified instructors, beginner-friendly for all ages.",
+    "Book a free Reformer & Mat Pilates trial class in Kandivali West, Mumbai. Small groups, 50-minute sessions, beginner-friendly for all ages.",
 };
 
 export const viewport: Viewport = {
@@ -33,7 +32,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full">
         <Loader />
         {children}
-        <Motion />
       </body>
     </html>
   );

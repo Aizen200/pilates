@@ -122,7 +122,11 @@ export default function TrialForm({
         {pending ? "Booking…" : "Book my free trial"}
         {!pending && <span aria-hidden>→</span>}
       </button>
-      <p className={`mt-3 text-center text-xs ${dark ? "text-stone" : "text-muted"}`}>
+      <p className={`mt-3 text-center text-xs leading-relaxed ${dark ? "text-stone" : "text-muted"}`}>
+        By booking, you agree that we may use these details, including any health information you share, only to arrange
+        and tailor your class. We never share them with anyone else.
+      </p>
+      <p className={`mt-2 text-center text-xs ${dark ? "text-stone" : "text-muted"}`}>
         Prefer chat?{" "}
         <a
           href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi! I'd like to book a free Pilates trial.")}`}

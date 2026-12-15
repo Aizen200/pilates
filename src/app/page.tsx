@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import Motion from "@/components/Motion";
 import TrialModal from "@/components/TrialModal";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import {
@@ -36,6 +37,7 @@ export default function Home() {
       <MobileCtaBar />
       <TrialModal />
       <WhatsAppFloat />
+      <Motion />
     </>
   );
 }

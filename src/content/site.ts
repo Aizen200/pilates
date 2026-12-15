@@ -15,7 +15,7 @@ export const site = {
     line2: "Kandivali West, Mumbai, Maharashtra 400067", // TODO
   },
   hours: [
-    { days: "Monday to Saturday", time: "6:30 AM to 9 PM" },
+    { days: "Monday to Saturday", time: "7 AM to 1 PM, 4 PM to 10 PM" },
     { days: "Sunday", time: "8 AM to 1 PM" },
   ],
   // TODO: replace with the "Embed a map" URL from Google Maps for your exact studio pin
@@ -39,7 +39,7 @@ export const hero = {
   image: IMG("JVzWYg70jasEz1rT1CjVxGWzk.jpg"),
   stats: [
     { value: "6", label: "people per class, max" },
-    { value: "55 min", label: "per session" },
+    { value: "50 min", label: "per session" },
     { value: "₹0", label: "for your first class" },
   ],
 };
@@ -92,8 +92,8 @@ export const audienceNotes = [
 
 export const usps = [
   {
-    title: "Certified instructors",
-    body: "Every instructor holds a recognised Pilates certification.", // TODO: name the certification
+    title: "A free first class",
+    body: "Try a full session for ₹0 before you decide anything. No payment, no pressure to sign up.",
   },
   {
     title: "Six people per class",
@@ -109,7 +109,7 @@ export const usps = [
   },
   {
     title: "Early and late slots",
-    body: "From 6:30 in the morning to 9 at night, Monday to Saturday, plus Sunday mornings.",
+    body: "Classes from 7 AM to 1 PM and 4 PM to 10 PM, so you can come before work or after it.",
   },
   {
     title: "Clean and air-conditioned",
@@ -121,7 +121,7 @@ export const firstSession = {
   image: IMG("rlg4Zhse3R9I9sJGOkdmGjw87c.jpg"),
   steps: [
     {
-      time: "10 min",
+      time: "5 min",
       title: "A quick chat",
       body: "Get here 10 minutes early. Your instructor will ask about your goals, how active you are and any injuries.",
     },
@@ -221,4 +221,4 @@ export const finalCta = {
   image: IMG("z8zgCYJceHjHXK43Sk1QvcFdWlI.jpg"),
 };
 
-export const timeSlots = ["Morning (6:30 to 11 AM)", "Afternoon (12 to 4 PM)", "Evening (5 to 9 PM)"];
+export const timeSlots = ["Morning (7 AM to 1 PM)", "Evening (4 to 10 PM)"];

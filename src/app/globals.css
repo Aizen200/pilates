@@ -25,6 +25,12 @@
   --radius-panel: 20px;
 }
 
+/* Stops the few-pixel sideways scroll caused by off-screen reveal animations. */
+html,
+body {
+  overflow-x: clip;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
