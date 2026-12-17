@@ -325,30 +325,42 @@ export function FirstSession() {
 }
 
 /* -------------------------------- Packages ------------------------------- */
-const packages = [
+type Package = {
+  sessions: string;
+  actualTotal?: string;
+  actualPerClass?: string;
+  offerTotal: string;
+  offerPerClass?: string;
+  validity: string;
+  featured?: boolean;
+};
+
+const packages: Package[] = [
+  { sessions: "1 Class", offerTotal: "₹1,999", validity: "Valid on booking" },
   {
     sessions: "12 Sessions",
-    actualTotal: "₹18,000",
+    actualTotal: "₹17,999",
     actualPerClass: "₹1,500 / class",
-    offerTotal: "₹12,000",
-    offerPerClass: "₹1,000 / class",
-    featured: false,
+    offerTotal: "₹12,999",
+    offerPerClass: "₹1,083 / class",
+    validity: "1.5 months validity",
   },
   {
     sessions: "24 Sessions",
-    actualTotal: "₹26,500",
-    actualPerClass: "₹1,104 / class",
-    offerTotal: "₹21,600",
-    offerPerClass: "₹900 / class",
-    featured: true,
+    actualTotal: "₹27,999",
+    actualPerClass: "₹1,167 / class",
+    offerTotal: "₹19,699",
+    offerPerClass: "₹821 / class",
+    validity: "3 months validity",
   },
   {
     sessions: "36 Sessions",
-    actualTotal: "₹37,800",
-    actualPerClass: "₹1,050 / class",
-    offerTotal: "₹30,600",
-    offerPerClass: "₹850 / class",
-    featured: false,
+    actualTotal: "₹37,999",
+    actualPerClass: "₹1,056 / class",
+    offerTotal: "₹28,999",
+    offerPerClass: "₹806 / class",
+    validity: "4 months validity",
+    featured: true,
   },
 ];
 
@@ -356,10 +368,10 @@ export function Packages() {
   return (
     <Section id="packages">
       <SectionHeading
-        title="Introductory session packages"
-        body="Try your first class for ₹0. If you decide to continue, choose a pack that fits your routine."
+        title="Launch offer packages"
+        body="Your first trial class is free. If you decide to continue, choose a pack that fits your routine. Launch offer valid till 31 January 2027."
       />
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {packages.map((p, i) => (
           <article
             key={p.sessions}
@@ -382,16 +394,21 @@ export function Packages() {
               </div>
 
               <div className={`mt-6 border-t pt-5 ${p.featured ? "border-cream/15" : "border-line"}`}>
-                <div className={`flex items-baseline gap-2 text-sm ${p.featured ? "text-clay" : "text-muted"}`}>
-                  <span className="line-through">{p.actualTotal}</span>
-                  <span>({p.actualPerClass})</span>
-                </div>
+                {p.actualTotal && (
+                  <div className={`flex items-baseline gap-2 text-sm ${p.featured ? "text-clay" : "text-muted"}`}>
+                    <span className="line-through">{p.actualTotal}</span>
+                    <span>({p.actualPerClass})</span>
+                  </div>
+                )}
                 <div className="mt-2 flex items-baseline gap-2.5">
                   <span className="font-display text-4xl font-semibold tracking-tight">{p.offerTotal}</span>
-                  <span className={`text-sm font-medium ${p.featured ? "text-sun" : "text-sun-deep"}`}>
-                    Offer · {p.offerPerClass}
-                  </span>
+                  {p.offerPerClass && (
+                    <span className={`text-sm font-medium ${p.featured ? "text-sun" : "text-sun-deep"}`}>
+                      Offer · {p.offerPerClass}
+                    </span>
+                  )}
                 </div>
+                <p className={`mt-3 text-sm ${p.featured ? "text-clay" : "text-muted"}`}>{p.validity}</p>
               </div>
             </div>
 
@@ -592,9 +609,12 @@ export function Footer() {
             </h2>
 
             <address className="mt-6 text-[16px] not-italic leading-relaxed text-clay">
-              {site.address.line1}
-              <br />
-              {site.address.line2}
+              {site.address.map((line, i) => (
+                <span key={line} className="block">
+                  {line}
+                  {i < site.address.length - 1 && ","}
+                </span>
+              ))}
             </address>
 
             <dl className="mt-9 border-b border-cream/10">

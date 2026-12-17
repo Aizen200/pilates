@@ -6,22 +6,22 @@ const IMG = (id: string) => `https://framerusercontent.com/images/${id}`;
 export const site = {
   name: "Mior Pilates",
   shortName: "MP",
-  phone: "+91 98765 43210", // TODO
-  whatsapp: "919876543210", // TODO: digits only, with country code
+  phone: "+91 91367 50569",
+  whatsapp: "919136750569", // digits only, with country code
   email: "hello@example.com", // TODO
   instagram: "https://instagram.com/", // TODO
-  address: {
-    line1: "2nd Floor, Example Building, Mahavir Nagar", // TODO
-    line2: "Kandivali West, Mumbai, Maharashtra 400067", // TODO
-  },
+  address: [
+    "Mahavir Majesty, 31 & 32, 3rd Floor",
+    "MG Road, Opposite Jain Mandir, Near Achija Restaurant",
+    "Kandivali West, Mumbai 400067",
+  ],
   hours: [
     { days: "Monday to Saturday", time: "7 AM to 1 PM, 4 PM to 10 PM" },
     { days: "Sunday", time: "8 AM to 1 PM" },
   ],
-  // TODO: replace with the "Embed a map" URL from Google Maps for your exact studio pin
-  mapEmbed:
-    "https://www.google.com/maps?q=Mahavir+Nagar,+Kandivali+West,+Mumbai&output=embed",
-  mapLink: "https://maps.google.com/?q=Mahavir+Nagar,+Kandivali+West,+Mumbai",
+  // TODO: swap for the "Embed a map" URL from the studio's Google Business Profile once it's live
+  mapEmbed: "https://www.google.com/maps?q=Mahavir+Majesty,+MG+Road,+Kandivali+West,+Mumbai+400067&output=embed",
+  mapLink: "https://maps.google.com/?q=Mahavir+Majesty,+MG+Road,+Kandivali+West,+Mumbai+400067",
 };
 
 export const nav = [
