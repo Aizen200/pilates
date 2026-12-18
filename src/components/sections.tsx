@@ -11,6 +11,7 @@ import {
   firstSession,
   hero,
   nav,
+  policies,
   site,
   testimonials,
   usps,
@@ -267,7 +268,7 @@ export function FirstSession() {
         <div className="lg:sticky lg:top-24 lg:self-start">
           <SectionHeading
             title="What happens in your first class"
-            body="It runs for about 50 minutes, and nobody will throw you in at the deep end."
+            body={firstSession.intro}
           />
           <div data-reveal="clip" className="parallax relative aspect-4/3 overflow-hidden rounded-panel bg-sand">
             <Image
@@ -424,6 +425,29 @@ export function Packages() {
             </a>
           </article>
         ))}
+      </div>
+
+      {/* Policies */}
+      <div className="mt-10 grid gap-5 lg:grid-cols-2">
+        <div data-reveal className="rounded-card border border-line bg-paper p-7">
+          <h3 className="font-display text-xl font-medium tracking-tight">{policies.classCancellation.title}</h3>
+          <p className="mt-3 leading-relaxed text-muted">{policies.classCancellation.body}</p>
+          <ul className="mt-5 grid gap-2.5">
+            {policies.classCancellation.allowance.map((a) => (
+              <li key={a.plan} className="flex items-center justify-between gap-4 border-b border-line pb-2.5 text-[15px]">
+                <span>{a.plan}</span>
+                <span className="font-medium">{a.cancellations}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-sm text-muted">{policies.classCancellation.note}</p>
+        </div>
+        <div data-reveal style={d(1)} className="rounded-card border border-line bg-paper p-7">
+          <h3 className="font-display text-xl font-medium tracking-tight">{policies.refunds.title}</h3>
+          {policies.refunds.paragraphs.map((p) => (
+            <p key={p} className="mt-3 leading-relaxed text-muted">{p}</p>
+          ))}
+        </div>
       </div>
     </Section>
   );
@@ -709,7 +733,10 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-7 text-[13px] text-cream/50 sm:flex-row">
           <p>
-            © 2026 {site.name}. All rights reserved.
+            © 2026 {site.name}. All rights reserved. ·{" "}
+            <a href="/privacy" className="underline-offset-2 transition-colors hover:text-cream hover:underline">
+              Privacy policy
+            </a>
           </p>
           <a href="#top" className="group/top inline-flex items-center gap-2 transition-colors hover:text-cream">
             Back to top

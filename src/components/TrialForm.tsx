@@ -124,7 +124,11 @@ export default function TrialForm({
       </button>
       <p className={`mt-3 text-center text-xs leading-relaxed ${dark ? "text-stone" : "text-muted"}`}>
         By booking, you agree that we may use these details, including any health information you share, only to arrange
-        and tailor your class. We never share them with anyone else.
+        and tailor your class, as described in our{" "}
+        <a href="/privacy" className="underline underline-offset-2" target="_blank">
+          privacy policy
+        </a>
+        .
       </p>
       <p className={`mt-2 text-center text-xs ${dark ? "text-stone" : "text-muted"}`}>
         Prefer chat?{" "}

@@ -118,6 +118,9 @@ export const usps = [
 ];
 
 export const firstSession = {
+  intro:
+    "Welcome to your first class at MIOR! This session is designed to help you understand the basics, get comfortable with the movements, and learn how to use the equipment safely. Please let your instructor know that this is your first class today, so she can guide you personally, adjust the exercises for you, and ensure you have the best experience. Just come as you are, wear something comfortable, and carry your water bottle - we will take care of the rest.",
+  // TODO: swap for a real studio photo (instructor smiling / studio welcome) once the client shares one
   image: IMG("rlg4Zhse3R9I9sJGOkdmGjw87c.jpg"),
   steps: [
     {
@@ -184,6 +187,26 @@ export const testimonials = [
   },
 ];
 
+export const policies = {
+  refunds: {
+    title: "Refunds and transfers",
+    paragraphs: [
+      "Once a payment is made, cancellation and refund are not permitted as your slot is reserved exclusively for you. However, in case of unavoidable circumstances, you may transfer your remaining membership to a friend by contacting MIOR. The transfer will be valid only after approval from our team, and the new member must agree to our terms and policies.",
+      "This policy may be updated from time to time as per MIOR's policy upgrades.",
+    ],
+  },
+  classCancellation: {
+    title: "Class cancellations",
+    body: "You can cancel your booked class as per your membership plan. Your remaining cancellation limit will always be visible in the app under your membership.",
+    allowance: [
+      { plan: "12 Sessions", cancellations: "1 cancellation" },
+      { plan: "24 Sessions", cancellations: "2 cancellations" },
+      { plan: "36 Sessions", cancellations: "4 cancellations" },
+    ],
+    note: "Once your cancellation limit is used, further cancellations will not be permitted.",
+  },
+};
+
 export const faqs = [
   {
     q: "Is the trial class really free?",
@@ -208,6 +231,14 @@ export const faqs = [
   {
     q: "What should I wear?",
     a: "Fitted, comfortable workout clothes and grip socks. Loose clothing can catch in the springs.",
+  },
+  {
+    q: "How long is my pack valid?",
+    a: "12 sessions are valid for 1.5 months, 24 sessions for 3 months and 36 sessions for 4 months. A single class is valid on booking.",
+  },
+  {
+    q: "Can I cancel a class or get a refund?",
+    a: "You can cancel booked classes up to your plan's limit: 1 for 12 sessions, 2 for 24 and 4 for 36. Packs can't be refunded once paid, but in unavoidable circumstances you can transfer what's left to a friend with our team's approval.",
   },
   {
     q: "Can I do it while pregnant?",
