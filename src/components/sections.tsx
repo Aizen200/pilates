@@ -53,7 +53,7 @@ export function Hero() {
         {/* Copy + CTAs + Stats */}
         <div className="text-center sm:text-left">
           <p className="rise mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-sun-deep" style={d(0)}>
-            Kandivali West · Reformer &amp; Mat Studio
+            Kandivali West - A Boutique Pilates Studio
           </p>
           <h1
             aria-label={hero.title}
@@ -136,18 +136,19 @@ export function Hero() {
 const marqueeItems = [
   "Reformer Pilates",
   "Mat Pilates",
-  "Core strength",
-  "Posture",
-  "Flexibility",
-  "Small groups",
-  "All ages",
+  "Core Strength",
+  "Improved Posture",
+  "More Flexibility",
+  "Tower Pilates",
+  "Small Batch, Full Attention",
+  "For All Age Groups",
   "Kandivali West",
 ];
 
 export function Marquee() {
   return (
     <div className="marquee overflow-hidden border-y border-line bg-sun py-5" aria-hidden>
-      <div className="marquee-track" style={{ "--speed": "45s" } as CSSProperties}>
+      <div className="marquee-track" style={{ "--speed": "60s" } as CSSProperties}>
         {[...marqueeItems, ...marqueeItems].map((t, i) => (
           <span key={i} className="flex items-center gap-8 pr-8 font-display text-2xl font-medium sm:text-3xl">
             {t}
@@ -176,8 +177,8 @@ export function WhoCanJoin() {
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
-            title="You don't need to be fit to start"
-            body="We teach complete beginners every week, from school students to people in their seventies."
+            title="Start exactly where you are"
+            body="No experience needed. We guide complete beginners every week - from students to senior citizens, at every level."
           />
           <ul className="border-t border-ink/15">
             {audienceNotes.map((n, i) => (
@@ -234,10 +235,10 @@ export function WhyUs() {
       <div className="pointer-events-none absolute -right-40 -top-40 size-130 rounded-full bg-sun/10 blur-3xl" aria-hidden />
       <div className="relative mb-10 grid gap-4 text-center sm:mb-14 sm:text-left lg:grid-cols-2 lg:items-end lg:gap-20">
         <h2 data-reveal className="text-balance font-display text-[32px] font-medium leading-[1.05] tracking-tight sm:text-[46px]">
-          Why people choose us
+          Why you&apos;ll love training with us
         </h2>
         <p data-reveal style={d(1)} className="mx-auto max-w-md text-pretty text-[16px] leading-relaxed text-clay sm:mx-0 sm:text-[17px]">
-          We&apos;re a small studio and we&apos;d like to keep it that way. Here&apos;s what that means for you.
+          We keep our batches intentionally small, so every client gets our complete attention. Here’s what that means for you.
         </p>
       </div>
       <dl className="relative grid gap-px overflow-hidden rounded-card bg-ink-soft sm:grid-cols-2 lg:grid-cols-3">
@@ -268,7 +269,11 @@ export function FirstSession() {
         <div className="lg:sticky lg:top-24 lg:self-start">
           <SectionHeading
             title="What happens in your first class"
-            body={firstSession.intro}
+            body={firstSession.intro.map((p, i) => (
+              <span key={p} className={i > 0 ? "mt-4 block" : "block"}>
+                {p}
+              </span>
+            ))}
           />
           <div data-reveal="clip" className="parallax relative aspect-4/3 overflow-hidden rounded-panel bg-sand">
             <Image
@@ -282,6 +287,9 @@ export function FirstSession() {
         </div>
 
         <div>
+          <h3 data-reveal className="mb-6 text-balance text-center font-display text-[22px] font-medium leading-snug tracking-tight sm:text-left sm:text-[26px]">
+            {firstSession.stepsTitle}
+          </h3>
           <ol className="relative grid gap-4" data-timeline suppressHydrationWarning>
             {/* Progress line that fills as you scroll through the steps */}
             <span
@@ -301,8 +309,7 @@ export function FirstSession() {
                   {i + 1}
                 </span>
                 <div>
-                  <span className="text-[13px] font-medium uppercase tracking-wider text-leaf">{s.time}</span>
-                  <h3 className="mt-1 font-display text-[22px] font-medium tracking-tight">{s.title}</h3>
+                  <h4 className="mt-1.5 font-display text-[22px] font-medium tracking-tight">{s.title}</h4>
                   <p className="mt-1.5 leading-relaxed text-muted">{s.body}</p>
                 </div>
               </li>
@@ -331,36 +338,32 @@ type Package = {
   actualTotal?: string;
   actualPerClass?: string;
   offerTotal: string;
-  offerPerClass?: string;
   validity: string;
   featured?: boolean;
 };
 
 const packages: Package[] = [
-  { sessions: "1 Class", offerTotal: "₹1,999", validity: "Valid on booking" },
+  { sessions: "Single Session", offerTotal: "₹1,999", validity: "Valid on Booking" },
   {
     sessions: "12 Sessions",
     actualTotal: "₹17,999",
-    actualPerClass: "₹1,500 / class",
+    actualPerClass: "₹1,500/class",
     offerTotal: "₹12,999",
-    offerPerClass: "₹1,083 / class",
-    validity: "1.5 months validity",
+    validity: "Validity - 1.5 months",
   },
   {
     sessions: "24 Sessions",
     actualTotal: "₹27,999",
-    actualPerClass: "₹1,167 / class",
+    actualPerClass: "₹1,167/class",
     offerTotal: "₹19,699",
-    offerPerClass: "₹821 / class",
-    validity: "3 months validity",
+    validity: "Validity - 3 months",
   },
   {
     sessions: "36 Sessions",
     actualTotal: "₹37,999",
-    actualPerClass: "₹1,056 / class",
+    actualPerClass: "₹1,056/class",
     offerTotal: "₹28,999",
-    offerPerClass: "₹806 / class",
-    validity: "4 months validity",
+    validity: "Validity - 4 months",
     featured: true,
   },
 ];
@@ -369,8 +372,8 @@ export function Packages() {
   return (
     <Section id="packages">
       <SectionHeading
-        title="Launch offer packages"
-        body="Your first trial class is free. If you decide to continue, choose a pack that fits your routine. Launch offer valid till 31 January 2027."
+        title="First Session is Complimentary"
+        body="With Launch Offer - valid till 31st Jan 2027"
       />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {packages.map((p, i) => (
@@ -378,7 +381,7 @@ export function Packages() {
             key={p.sessions}
             data-reveal
             style={d(i, 80)}
-            className={`flex flex-col justify-between rounded-card border p-7 transition-all duration-300 hover:-translate-y-1 ${
+            className={`relative flex flex-col justify-between rounded-card border p-7 transition-all duration-300 hover:-translate-y-1 ${
               p.featured
                 ? "border-ink bg-ink text-cream shadow-[0_22px_50px_-24px_rgba(19,49,38,0.45)]"
                 : "border-line bg-paper text-ink hover:border-sun/70"
@@ -388,28 +391,20 @@ export function Packages() {
               <div className="flex items-center justify-between gap-3">
                 <h3 className="font-display text-2xl font-medium tracking-tight">{p.sessions}</h3>
                 {p.featured && (
-                  <span className="rounded-full bg-sun px-3 py-1 text-xs font-semibold text-ink">
-                    Most popular
+                  <span className="absolute -top-3 right-6 whitespace-nowrap rounded-full bg-sun px-3 py-1 text-xs font-semibold text-ink">
+                    Highly Preferred
                   </span>
                 )}
               </div>
 
               <div className={`mt-6 border-t pt-5 ${p.featured ? "border-cream/15" : "border-line"}`}>
+                <p className="font-display text-4xl font-semibold tracking-tight">{p.offerTotal}</p>
+                <p className={`mt-3 text-sm font-medium ${p.featured ? "text-sun" : "text-sun-deep"}`}>{p.validity}</p>
                 {p.actualTotal && (
-                  <div className={`flex items-baseline gap-2 text-sm ${p.featured ? "text-clay" : "text-muted"}`}>
-                    <span className="line-through">{p.actualTotal}</span>
-                    <span>({p.actualPerClass})</span>
-                  </div>
+                  <p className={`mt-1.5 text-sm ${p.featured ? "text-clay" : "text-muted"}`}>
+                    Actual {p.actualTotal} ({p.actualPerClass})
+                  </p>
                 )}
-                <div className="mt-2 flex items-baseline gap-2.5">
-                  <span className="font-display text-4xl font-semibold tracking-tight">{p.offerTotal}</span>
-                  {p.offerPerClass && (
-                    <span className={`text-sm font-medium ${p.featured ? "text-sun" : "text-sun-deep"}`}>
-                      Offer · {p.offerPerClass}
-                    </span>
-                  )}
-                </div>
-                <p className={`mt-3 text-sm ${p.featured ? "text-clay" : "text-muted"}`}>{p.validity}</p>
               </div>
             </div>
 
@@ -506,12 +501,16 @@ export function Testimonials() {
 }
 
 /* ---------------------------------- FAQs --------------------------------- */
+/** Renders **text** as bold. */
+const withBold = (text: string) =>
+  text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part));
+
 export function Faqs() {
   return (
     <Section id="faqs">
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading title="Questions people usually ask" body="Anything else, just WhatsApp or call us." />
+          <SectionHeading title="Questions people usually ask" body="Anything else? Just WhatsApp or call us." />
           <a
             href={`https://wa.me/${site.whatsapp}`}
             target="_blank"
@@ -538,7 +537,19 @@ export function Faqs() {
                   </svg>
                 </span>
               </summary>
-              <p className="-mt-1 pb-6 pr-10 leading-relaxed text-muted">{f.a}</p>
+              <div className="-mt-1 space-y-3 pb-6 pr-10 leading-relaxed text-muted">
+                {(Array.isArray(f.a) ? f.a : [f.a]).map((block, j) =>
+                  Array.isArray(block) ? (
+                    <ul key={j} className="list-disc space-y-1 pl-5">
+                      {block.map((item) => (
+                        <li key={item}>{withBold(item)}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p key={j}>{withBold(block)}</p>
+                  ),
+                )}
+              </div>
             </details>
           ))}
         </div>
@@ -600,14 +611,14 @@ export function Footer() {
     { title: "Explore", links: nav.slice(0, 3).map((n) => ({ label: n.label, href: n.href })) },
     {
       title: "Plan your visit",
-      links: [...nav.slice(3, 5).map((n) => ({ label: n.label, href: n.href })), { label: "Book a free trial", href: "#book" }],
+      links: [...nav.slice(3, 5).map((n) => ({ label: n.label, href: n.href })), { label: "Book a Free Trial", href: "#book" }],
     },
     {
       title: "Say hello",
       links: [
         { label: "WhatsApp", href: `https://wa.me/${site.whatsapp}`, external: true },
         { label: "Instagram", href: site.instagram, external: true },
-        { label: "Call us", href: tel },
+        { label: "Call Us", href: tel },
       ],
     },
   ];
@@ -644,8 +655,16 @@ export function Footer() {
             <dl className="mt-9 border-b border-cream/10">
               {site.hours.map((h) => (
                 <div key={h.days} className="flex items-baseline justify-between gap-6 border-t border-cream/10 py-4">
-                  <dt className="text-[15px] text-cream/60">{h.days}</dt>
-                  <dd className="font-display text-[18px] font-medium tracking-tight sm:text-[20px]">{h.time}</dd>
+                  <dt className="text-left text-[15px] text-cream/60">{h.days}</dt>
+                  <dd className="text-right font-display text-[18px] font-medium tracking-tight sm:text-[20px]">
+                    {/* Each slot stays on one line; on phones the slots stack instead of breaking mid-time */}
+                    {h.time.split(", ").map((slot, i, all) => (
+                      <span key={slot} className="block whitespace-nowrap sm:inline">
+                        {slot}
+                        {i < all.length - 1 && ", "}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -707,8 +726,8 @@ export function Footer() {
               </span>
             </a>
             <p className="mt-4 max-w-sm text-pretty text-[15px] leading-relaxed text-cream/60">
-              Reformer and mat classes in groups of six or fewer, 50-minute guided sessions, and a free first class for every
-              new member. Teens to seniors welcome.
+              Pilates on the Reformer, Tower and Mat, in small groups of up to 5, 50-minute guided sessions, and a
+              complimentary first session with our launch offer. All ages welcome - from teens to seniors.
             </p>
           </div>
 

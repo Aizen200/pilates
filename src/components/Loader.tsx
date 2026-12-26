@@ -14,8 +14,8 @@ export default function Loader() {
           <span className="loader-sheen" />
         </div>
 
-        <p className="loader-tag mt-8 text-[11px] font-medium uppercase tracking-[0.32em] text-sun">
-          Reformer · Mat · Kandivali West
+        <p className="loader-tag mt-8 px-6 text-center text-[11px] leading-relaxed font-medium uppercase tracking-[0.32em] text-sun">
+          Reformer · Tower · Mat Pilates · Kandivali West
         </p>
       </div>
 
