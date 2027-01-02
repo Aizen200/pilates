@@ -60,8 +60,8 @@ export const benefits = [
     body: "Long hours droop your shoulders. We build strength in the muscles that gently pull them back into place.",
   },
   {
-    title: "Looser hips and hamstrings",
-    body: "Each movement takes you through a full range, so the stiffness eases off week by week.",
+    title: "More flexible hips and hamstrings",
+    body: "We guide you through a full range of movement, so stiffness eases off week by week.",
   },
   {
     title: "Relief for your back",

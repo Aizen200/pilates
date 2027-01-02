@@ -69,9 +69,7 @@ details > summary::-webkit-details-marker {
   z-index: 100;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(ellipse 55% 45% at 50% 45%, rgb(201 165 90 / 0.14), transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, #133126, #0a1d16 75%);
+  background: #082d26; /* exact green of public/logo.jpg, so the logo has no visible edge */
   animation:
     loader-lift 0.8s cubic-bezier(0.76, 0, 0.24, 1) 1.5s forwards,
     loader-away 0.05s linear 2.3s forwards;
@@ -80,18 +78,7 @@ details > summary::-webkit-details-marker {
   animation: loader-content-out 0.45s var(--ease-out) 1.4s forwards;
 }
 .loader-mark {
-  box-shadow:
-    0 0 0 1px rgb(212 178 106 / 0.35),
-    0 30px 80px -20px rgb(0 0 0 / 0.6),
-    0 0 60px -10px rgb(212 178 106 / 0.25);
   animation: loader-breath 0.9s var(--ease-out) both;
-}
-.loader-sheen {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgb(255 236 190 / 0.35) 50%, transparent 65%);
-  transform: translateX(-120%);
-  animation: loader-sheen 1s cubic-bezier(0.65, 0, 0.35, 1) 0.45s forwards;
 }
 .loader-tag { animation: loader-tag 0.7s var(--ease-out) 0.55s both; }
 .loader-bar {
@@ -113,7 +100,6 @@ details > summary::-webkit-details-marker {
   transform: scaleX(0);
   animation: loader-grow 1.35s cubic-bezier(0.65, 0, 0.35, 1) 0.05s forwards;
 }
-@keyframes loader-sheen { to { transform: translateX(120%); } }
 @keyframes loader-grow { to { transform: scaleX(1); } }
 @keyframes loader-breath {
   from { transform: scale(0.9); opacity: 0; }

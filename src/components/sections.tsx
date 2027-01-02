@@ -373,7 +373,7 @@ export function Packages() {
     <Section id="packages">
       <SectionHeading
         title="First Session is Complimentary"
-        body="With Launch Offer - valid till 31st Jan 2027"
+        body="With Launch Offer - valid till 14th Feb 2027"
       />
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
         {packages.map((p, i) => (
@@ -427,11 +427,11 @@ export function Packages() {
         <div data-reveal className="rounded-card border border-line bg-paper p-7">
           <h3 className="font-display text-xl font-medium tracking-tight">{policies.classCancellation.title}</h3>
           <p className="mt-3 leading-relaxed text-muted">{policies.classCancellation.body}</p>
-          <ul className="mt-5 grid gap-2.5">
+          <ul className="mt-5 grid grid-cols-[1fr_auto] gap-x-4 gap-y-2.5">
             {policies.classCancellation.allowance.map((a) => (
-              <li key={a.plan} className="flex items-center justify-between gap-4 border-b border-line pb-2.5 text-[15px]">
+              <li key={a.plan} className="col-span-2 grid grid-cols-subgrid items-center border-b border-line pb-2.5 text-[15px]">
                 <span>{a.plan}</span>
-                <span className="font-medium">{a.cancellations}</span>
+                <span className="text-left font-medium tabular-nums">{a.cancellations}</span>
               </li>
             ))}
           </ul>
@@ -717,9 +717,9 @@ export function Footer() {
               <img
                 src="/logo.jpg"
                 alt={`${site.name} logo`}
-                width={40}
-                height={40}
-                className="size-10 shrink-0 rounded-lg object-cover ring-1 ring-sun/30"
+                width={48}
+                height={48}
+                className="size-12 shrink-0 object-cover"
               />
               <span className="font-display text-[21px] font-semibold tracking-tight">
                 {brandFirst} {brandRest.join(" ")}

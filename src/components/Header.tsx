@@ -104,7 +104,7 @@ export default function Header() {
             alt={`${site.name} logo`}
             width={48}
             height={48}
-            className="size-10 shrink-0 rounded-lg object-cover transition-transform duration-300 group-hover:scale-105"
+            className="size-12 shrink-0 object-cover transition-transform duration-300 group-hover:scale-105"
           />
           <span className="truncate font-display text-[19px] font-semibold tracking-tight sm:text-[21px]">
             {brandFirst} <span className="hidden text-muted min-[420px]:inline">{brandRest.join(" ")}</span>
